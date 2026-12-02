@@ -4,17 +4,29 @@ Rocket Skill is an agent-agnostic workflow for turning a project's technical doc
 
 ## Quick start
 
-1. Clone this repository using the URL under GitHub's **Code** menu, or choose **Download ZIP** and extract it. Keep `SKILL.md` and `references/` together.
-2. Give your agent access to both the Rocket Skill folder and the project you want to document. If your tool supports installing skills from a local folder, use the `rocket-skill` folder. You can also point the agent directly to `SKILL.md` in the task prompt.
-3. Start a task with this prompt. Substitute the two local paths.
+### Install with `npx`
 
-   ```text
-   Follow Rocket Skill at <rocket-skill-folder>/SKILL.md. Initialize the technical
-   documentation for <project-root> and connect its index to this project's agent
-   instructions. Reconcile any existing technical docs in place.
-   ```
+With Node.js and `npx` available, run this from the root of the project you want to document. Select your agent when prompted. [Skills CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+
+```bash
+npx skills@latest add cmosqueda/rocket-skill --skill rocket-skill
+```
+
+### Initialize your project
+
+The installer makes Rocket Skill available to your agent. Start a separate task to create or update the project documentation and connect its index to your project instructions.
+
+```text
+Use Rocket Skill to initialize this project's technical documentation and
+connect its index to the project agent instructions. Reconcile any existing
+technical docs in place.
+```
 
 For a new project, give the agent the brief and any confirmed product or design decisions. For an existing project, point it at the repository root so it can inspect the first-party code and existing docs.
+
+### Use a local copy
+
+Clone the repository or download and extract the ZIP from GitHub's **Code** menu. Keep `SKILL.md` and `references/` together. Give the agent access to that folder and your target project, then add `Follow the instructions at <rocket-skill-folder>/SKILL.md` to the initialization prompt.
 
 ## What it creates
 
@@ -29,9 +41,9 @@ The setup connects the documentation index to the project's agent instructions. 
 If your agent needs an explicit prompt each time, start with this one and append your task.
 
 ```text
-Use Rocket Skill at <rocket-skill-folder>/SKILL.md for this task. Read the
-project's technical documentation index and the linked pages for this work.
-Check them against the current source and update affected docs as part of the task.
+Use Rocket Skill for this task. Read the project's technical documentation
+index and the linked pages for this work. Check them against the current
+source and update affected docs as part of the task.
 ```
 
 Rocket Skill makes project context recoverable from files. Automatic reloading depends on the agent host's instruction loading and access to the repository. The workflow uses Markdown and has no runtime dependencies.
