@@ -6,7 +6,7 @@ If the repository is empty or contains only a scaffold, inspect the brief, exist
 
 Add the shared agent instructions at setup. Start a design-system page when the project has a UI direction, design source, or first reusable component. Capture confirmed principles, decisions and their sources, and any implemented tokens or components as they appear. Use the index to point to planned areas until there is enough evidence for dedicated feature, access-control, or data-flow pages.
 
-With the first working end-to-end feature, document its actual entry point, the user workflow, relevant access rules, data lifecycle, and UI patterns. Link the source and available tests, and update each planned claim as it becomes implemented, changes direction, or is dropped. Repeat this during subsequent iterations. Split documentation into the [blueprint](blueprint.md) pages as the project takes on distinct audiences and subsystems.
+With the first working end-to-end feature, document its actual entry point, the user workflow, relevant access rules, data lifecycle, and UI patterns. Link the source and available tests, and update each planned claim as it becomes implemented, changes direction, or is dropped. Use the cold-start check below once there is a working flow to trace. Split documentation into the [blueprint](blueprint.md) pages as the project takes on distinct audiences and subsystems.
 
 ## Mapping an existing project
 
@@ -26,6 +26,12 @@ With the first working end-to-end feature, document its actual entry point, the 
 
 ### 3. Verify and reinforce
 
-- Walk the entry point as a new agent. Confirm that a reader can find an audience's workflow, trace it to a real implementation entry point, identify its access boundaries, and find the UI source when applicable.
+- Run the cold-start check below to verify the path from the documentation index to the implementation.
 - Verify links, source paths and symbols, role/capability names, routes, and diagram syntax using available repository tooling. Record whether the evidence came from source inspection, tests actually run, or observed runtime behavior.
 - Connect the new entry point to project agent instructions using [Reinforcement and maintenance](reinforcement.md). Rerunning setup should refresh the existing map and preserve unrelated local instructions.
+
+## Cold-start onboarding check
+
+Pick a realistic starter task about an implemented workflow, such as finding where invitations expire and identifying what would be affected by changing the deadline. Give a newcomer or a fresh agent the repository, the documentation index, and the task. Ask them to return the workflow, the governing rule, the relevant implementation paths or symbols, test coverage or a coverage gap, and one downstream effect to verify. Have them start from the index and follow its links, then confirm their findings in source.
+
+If an independent reader is unavailable, walk the same path yourself and record it as a self-check. Note where the reader needed an undocumented hint, followed a dead end, or found a stale claim. Fix the index or the linked reference that caused the gap, then recheck that path. Repeat when a major change alters where newcomers enter a domain or makes the representative workflow obsolete.

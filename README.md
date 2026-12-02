@@ -20,9 +20,11 @@ For a new project, give the agent the brief and any confirmed product or design 
 
 The default location is `docs/technical-documentation/` in the target project. Rocket Skill reuses an equivalent directory, such as `docs/technical-docs/`, when one already exists. The index links to the product and architecture overview, role or audience workflows, security and access rules, system and data flows, and the UI/UX design system where applicable. The new-project workflow starts with an index and confirmed decisions, then grows the reference as features ship.
 
+The index gives newcomers a **Start here** path from a representative workflow to its implementation and tests. A cold-start exercise checks whether someone with no project background can find the governing rule, locate the code, and identify what a change might affect.
+
 ## Use it in later iterations
 
-The setup connects the documentation index to the project's agent instructions. Agents use it at task start, after a handoff or context compaction, and when a task moves into another subsystem. Before finishing a change, the agent checks for documentation drift and updates the affected pages alongside the code.
+The setup connects the documentation index to the project's agent instructions. Agents use it at task start, after a handoff or context compaction, and when a task moves into another subsystem. Before finishing a change, the agent checks for documentation drift, updates the affected pages alongside the code, and records the documentation impact in the existing PR, handoff, or task summary. The docs link to existing specs and tests so teams can keep using their established development workflows.
 
 If your agent needs an explicit prompt each time, start with this one and append your task.
 

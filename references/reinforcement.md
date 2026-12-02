@@ -30,6 +30,10 @@ Use a link relative to the instruction file, with the actual path visible or sta
 
 For internal changes with no documentation impact, leave the docs as they are. When a repository already has PR checks, guide-impact mapping, or release workflows, use the existing process to surface documentation impact. A changed path is a review signal. Verify actual behavior before updating a claim.
 
+### Record documentation impact
+
+In the existing PR description, handoff, or task summary, answer **What would the next developer need to know because of this change?** Link the updated reference and briefly name the changed behavior or decision. If there is no documentation impact, say so briefly. If a claim cannot be verified or its update is deferred, name the gap and affected page. Use the project's established process and link relevant specs and tests when they help the reader verify the change.
+
 ## Restore context after compaction or handoff
 
 1. Read the shared project instructions, the index, and the smallest set of linked references that explain the current work.

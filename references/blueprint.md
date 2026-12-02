@@ -4,12 +4,16 @@ Use the roles, portals, and domain names people can find in the actual product. 
 
 | Page | Coverage |
 | --- | --- |
-| `README.md` | Short orientation, documentation map, a module-to-code lookup, first reads for common tasks, and links to verification or coverage notes. Record documentation conventions and how it is maintained. |
+| `README.md` | A **Start here** section, documentation map, a module-to-code lookup, first reads for common tasks, and links to verification or coverage notes. Record documentation conventions and how it is maintained. |
 | `product-overview.md` | Product purpose and boundaries, audiences, modules, architecture, stack, environments, integrations, glossary, and repo map. Link to existing ADRs where decisions explain current behavior. |
 | `features-<audience>.md` | Role or portal contract, navigation or entry points, common use cases, actual feature behavior, permission and data scope, relevant endpoints, side effects, channel parity, and verified gaps. Use separate pages for cross-role capabilities when that improves lookup. |
 | `security-and-rbac.md` or `security.md` | The project's actual access model, enforcement points, public and integration boundaries, data protection, and evidence from relevant tests. Use `security.md` when starting a reference for a project without role-based access control. Preserve an established filename and inbound links. |
 | `data-flow.md` | System context and lifecycles. Trace requests through validation, authorization, services, storage, jobs, events, and client updates. Include failure and retry paths, state transitions, or cross-system boundaries where they affect behavior. |
 | `design-system.md` | UI principles, foundations and design tokens, components and patterns, accessibility, theming, responsive behavior, platform variations, and implementation references. Link to an existing design system if it owns the details. |
+
+## Start here for newcomers
+
+State the product's purpose and intended users in a few sentences. Map the major domains to their documentation and code entry points so readers can find the area they will work in first. Link one representative workflow and show the reading order from user or caller action to the rule that governs it, the implementation, and the tests that cover it. For a new project, link the first planned workflow and label it as planned until implementation is available.
 
 ## Feature reference
 
@@ -44,6 +48,7 @@ A project can combine these models. Keep the reference proportional to its actua
 
 - Use repository-relative paths plus symbols, route names, contract identifiers, test names, or ADR IDs. Keep endpoint syntax, configuration keys, data scopes, and defaults exact. Protect credentials and real private data.
 - Give behavior a clear status when relevant, such as implemented and source-verified, observed at runtime, feature-gated, proposed, or awaiting verification. Use current implementation to describe behavior and accepted decisions to describe intent.
+- Link existing specs for intent and relevant tests for executable evidence. Summarize the durable behavior in the technical reference and keep scope details and assertions in their source documents. Follow the project's current spec and test practices.
 - Prefer a small linked reference for each distinct question. Split an oversized page by domain or audience while preserving inbound links and use-case identifiers. Avoid duplicating full permission matrices, route catalogs, or token lists across pages.
 
 ## Interactive companion
