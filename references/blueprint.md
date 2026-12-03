@@ -20,7 +20,7 @@ State the product's purpose and intended users in a few sentences. Map the major
 Use this sequence where it fits the audience:
 
 1. **Role or audience at a glance.** Identify how access is granted, the landing surface, and the context the role can operate in.
-2. **Navigation and entry points.** Map a visible label or API capability to its route, handler or component, and applicable gate. For background or API-only capabilities, use the real entry point.
+2. **Navigation and entry points.** Map a visible label or API capability to its route, handler or component, and applicable gate. Include direct URLs, redirects, and compatibility paths where they affect the workflow. For background or API-only capabilities, use the real entry point.
 3. **Use cases.** For recurring workflows, keep stable IDs and record goal, trigger, main steps, and result. A sequence diagram can show where multiple actors, services, or states meet. Link related use cases across audiences when they participate in the same workflow.
 4. **Feature details and boundaries.** Cover rules, data scope, state changes, background work, and platform parity where relevant. Link cross-cutting rules in the security or data-flow reference. Point to concrete route declarations, policies, contracts, and tests.
 
@@ -47,7 +47,7 @@ A project can combine these models. Keep the reference proportional to its actua
 ## Evidence and scope
 
 - Use repository-relative paths plus symbols, route names, contract identifiers, test names, or ADR IDs. Keep endpoint syntax, configuration keys, data scopes, and defaults exact. Protect credentials and real private data.
-- Give behavior a clear status when relevant, such as implemented and source-verified, observed at runtime, feature-gated, proposed, or awaiting verification. Use current implementation to describe behavior and accepted decisions to describe intent.
+- Give behavior a clear status when relevant, such as source-verified, observed at runtime, feature-gated, retained for compatibility, deprecated, proposed, or awaiting verification. Where paths differ, record the role, client, or environment and the revision checked. Use reachable implementation to describe behavior and accepted decisions to describe intent. Link a historical commit when it explains why a path exists or how a regression occurred.
 - Link existing specs for intent and relevant tests for executable evidence. Summarize the durable behavior in the technical reference and keep scope details and assertions in their source documents. Follow the project's current spec and test practices.
 - Prefer a small linked reference for each distinct question. Split an oversized page by domain or audience while preserving inbound links and use-case identifiers. Avoid duplicating full permission matrices, route catalogs, or token lists across pages.
 

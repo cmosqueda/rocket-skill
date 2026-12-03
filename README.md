@@ -22,6 +22,8 @@ connect its index to the project agent instructions. Reconcile any existing
 technical docs in place.
 ```
 
+Technical documentation is the default. During initial setup, choose **Documentation only**, **Documentation + QA**, **Documentation + code graph**, or **Documentation + both**. You can name the option in your prompt. If you make no selection, setup produces the technical documentation and links it from the project instructions.
+
 For a new project, give the agent the brief and any confirmed product or design decisions. For an existing project, point it at the repository root so it can inspect the first-party code and existing docs.
 
 ### Use a local copy
@@ -47,6 +49,47 @@ source and update affected docs as part of the task.
 ```
 
 Rocket Skill makes project context recoverable from files. Automatic reloading depends on the agent host's instruction loading and access to the repository. The workflow uses Markdown and has no runtime dependencies.
+
+## Optional companions
+
+Select either companion during setup or add it later without rerunning documentation setup. Both are invoked on demand, so a routine Rocket Skill task does not load them. From your target project, run the install command for the companion you want, using your local copy of this repository. [Skills CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+
+### Automated QA
+
+Use the QA companion to run automated checks or add regression coverage with the project's Playwright, Selenium, or other test runner. [QA companion](skills/rocket-qa-companion/SKILL.md)
+
+```bash
+npx skills@latest add "/path/to/rocket-skill/skills/rocket-qa-companion"
+```
+
+Enter this prompt in your agent after installation, or point it directly to the companion file.
+
+```text
+Use $rocket-qa-companion to verify that the staff dashboard opens the
+current screen from the menu and its direct URL. Run the project's
+existing automated checks and report failures and coverage gaps.
+```
+
+### Code knowledge graph
+
+Use the code graph companion to build or query a graph for a particular module or workflow. It can reuse an existing graph or use Graphify for local code-only indexing. Scoped queries cap the graph output sent to the agent. Model-assisted indexing is a separate opt-in. [Code graph companion](skills/rocket-code-graph/SKILL.md)
+
+```bash
+npx skills@latest add "/path/to/rocket-skill/skills/rocket-code-graph"
+```
+
+If you choose Graphify and its CLI is missing, install it separately. [Graphify installation](https://github.com/Graphify-Labs/graphify#install)
+
+```bash
+uv tool install graphifyy
+```
+
+Enter a prompt like this in your agent.
+
+```text
+Use $rocket-code-graph to build a local code-only graph for src/billing.
+Use it to find the callers of InvoiceController and verify them in source.
+```
 
 ## Skill files
 

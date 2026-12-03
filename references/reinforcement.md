@@ -9,7 +9,7 @@ Find the project's existing entry points for agent instructions or task dispatch
 
 At task start, on handoff or resume after context compaction, and when entering a new subsystem, read [the technical documentation index](docs/technical-documentation/README.md). Follow its links for the affected roles, architecture, data flow, access rules, contracts, and UI design system. Use current user instructions and working changes to recover the active task.
 
-Before editing and again before finishing, inspect the relevant source and documentation changes. Update affected technical docs in the same iteration if behavior, architecture, permissions, workflows, contracts, operations, or design changes. Verify relevant source anchors and report any verification gaps. Read-only tasks use the docs for context and can report drift for follow-up.
+Before editing and again before finishing, trace affected workflows from their active entry points and check behavior for the relevant role and environment. If implementations overlap or you suspect a regression, use available change history to explain the difference and verify which path is active. Update affected technical docs in the same iteration if behavior, architecture, permissions, workflows, contracts, operations, or design changes. Verify relevant source anchors and report any verification gaps. Read-only tasks use the docs for context and can report drift for follow-up.
 ```
 
 Use a link relative to the instruction file, with the actual path visible or stated when the file is passed as a prompt. Keep a single shared copy of the workflow where practical. Verify that the instruction and index are reachable from the way the agent is actually launched. If that integration cannot be inspected, record which file or prompt should be supplied. The portable fallback is to pass the block and repository path with the task.
@@ -33,6 +33,13 @@ For internal changes with no documentation impact, leave the docs as they are. W
 ### Record documentation impact
 
 In the existing PR description, handoff, or task summary, answer **What would the next developer need to know because of this change?** Link the updated reference and briefly name the changed behavior or decision. If there is no documentation impact, say so briefly. If a claim cannot be verified or its update is deferred, name the gap and affected page. Use the project's established process and link relevant specs and tests when they help the reader verify the change.
+
+## Verify the active workflow
+
+1. **Set the baseline.** Identify the relevant revision, working changes, and role, client, or environment. When the question concerns shipped behavior, use the deployed revision and configuration if available. Record any gaps in the baseline.
+2. **Trace from entry points.** For UI changes, follow the relevant role's navigation and direct URL through route registration, redirects, guards, layouts, and the rendered screen. Follow the API, job, or other backend entry point through its handler and downstream behavior when it affects the task. Check feature flags, environment settings, and route precedence where they can select a different path. Record the conditions for reachable alternatives, including compatibility paths. If you cannot establish reachability, leave it unverified.
+3. **Consult targeted history.** When paths overlap, docs conflict with the active flow, or a regression is suspected, inspect the relevant changes to route targets, imports, redirects, configuration, or contracts. Use commit dates to order changes and inspect the diffs to see what changed. For suspected regressions, compare with a known-good revision or release when available. Use the checked revision and configuration to establish reachability. If history is unavailable or incomplete, use the available source, configuration, and tests and note the gap.
+4. **Verify before and after.** Capture the observed or source-verified behavior before editing, then check the same workflow after editing against the requested behavior. For affected UI routes, check navigation and direct access or refresh, the resulting screen, and relevant permissions or redirects. Use an existing test or running application when available. In the handoff, distinguish source inspection, tests run, and runtime observations, and state any remaining gap.
 
 ## Restore context after compaction or handoff
 
