@@ -10,7 +10,7 @@ On initial setup, honor any options already named in the request. If none were n
 
 Initial setup is a one-time selection. Leave routine task instructions and hooks free of companion activation and refresh rules. If a selected companion is unavailable, finish the documentation setup and give the user the companion name and installation or invocation prompt. Report what was configured and what could be verified for each selected option.
 
-Resolve the technical documentation directory first. Use the requested path, an existing equivalent directory, or `technical-docs/` for a new setup. Start the [task log](task-tracking.md) there with the setup session's entry and link `task.md` from the documentation index. Preserve existing entries when repeating setup.
+Resolve the technical documentation directory first. Use the requested path, an existing equivalent directory, or `technical-docs/` for a new setup. Start the [task log](task-tracking.md) there with the setup session's entry and link `task.md` from the documentation index. Preserve unfinished entries and prune finished entries when repeating setup.
 
 ## Starting a new project
 

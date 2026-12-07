@@ -40,14 +40,16 @@ The index gives newcomers a **Start here** path from a representative workflow t
 
 The setup connects the documentation index to the project's agent instructions. Agents use it at task start, after a handoff or context compaction, and when a task moves into another subsystem. Before finishing a change, the agent checks for documentation drift, updates the affected pages alongside the code, and records the documentation impact in the existing PR, handoff, or task summary. The docs link to existing specs and tests so teams can keep using their established development workflows.
 
-Open `technical-docs/task.md` to see what each agent session was working on, where it stopped, and what comes next. Agents add an entry when they receive a task, update it as work progresses, and save the latest status before wrapping up. For an existing installation, ask the agent to use the updated Rocket Skill to reinforce the project instructions and add the log beside the existing documentation index. [Task tracking](references/task-tracking.md)
+Open `technical-docs/task.md` to see unfinished work, where it stopped, and what comes next. Agents add an entry when they receive a task and remove it once the work is verified complete or explicitly cancelled. For an existing setup, use the updated Rocket Skill to refresh the project instructions and prune old finished entries. [Task tracking](references/task-tracking.md)
+
+Commit the project instructions and technical docs through the team's normal Git workflow. Teammates can read the Markdown from their checkout, and their agents can maintain it when they load those instructions, even without a local Rocket Skill installation. Use a shared issue or draft pull request to surface work before it lands on the shared branch. Agents check those sources and relevant upstream changes when starting or resuming. [Sharing work across clones](references/task-tracking.md#share-work-across-clones)
 
 If your agent needs an explicit prompt each time, start with this one and append your task.
 
 ```text
-Use Rocket Skill for this task. Record the session in the project's task log
-and keep its status current. Read the technical documentation index and
-relevant pages, then update affected docs alongside the work.
+Follow the project's shared agent instructions. Check the task log and shared
+issues or pull requests for related work. Keep unfinished work current in the
+log and remove the entry once the assignment is verified complete.
 ```
 
 Rocket Skill makes project context recoverable from files. Automatic reloading depends on the agent host's instruction loading and access to the repository. The workflow uses Markdown and has no runtime dependencies.
@@ -99,7 +101,7 @@ Use it to find the callers of InvoiceController and verify them in source.
 - [Setup](references/setup.md) covers new projects and existing codebases.
 - [Documentation blueprint](references/blueprint.md) defines the references each project can grow into.
 - [Reinforcement and maintenance](references/reinforcement.md) covers agent instruction hooks, ongoing updates, and context recovery.
-- [Rocket Skill task log](technical-docs/task.md) records work on this repository.
+- [Rocket Skill task log](technical-docs/task.md) records unfinished work on this repository.
 
 ## License
 

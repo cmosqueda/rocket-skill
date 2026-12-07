@@ -5,7 +5,7 @@ Use the roles, portals, and domain names people can find in the actual product. 
 | Page | Coverage |
 | --- | --- |
 | `README.md` | A **Start here** section, documentation map, a module-to-code lookup, first reads for common tasks, and links to the task log and verification or coverage notes. Record documentation conventions and how it is maintained. |
-| `task.md` | Agent-session goals, current statuses, outcomes, and next steps. See [Task tracking](task-tracking.md). |
+| `task.md` | Goals, statuses, and next steps for unfinished work. Link relevant shared issues or draft pull requests when available. See [Task tracking](task-tracking.md). |
 | `product-overview.md` | Product purpose and boundaries, audiences, modules, architecture, stack, environments, integrations, glossary, and repo map. Link to existing ADRs where decisions explain current behavior. |
 | `features-<audience>.md` | Role or portal contract, navigation or entry points, common use cases, actual feature behavior, permission and data scope, relevant endpoints, side effects, channel parity, and verified gaps. Use separate pages for cross-role capabilities when that improves lookup. |
 | `security-and-rbac.md` or `security.md` | The project's actual access model, enforcement points, public and integration boundaries, data protection, and evidence from relevant tests. Use `security.md` when starting a reference for a project without role-based access control. Preserve an established filename and inbound links. |
