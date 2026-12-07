@@ -7,12 +7,16 @@ Find the project's existing entry points for agent instructions or task dispatch
 ```markdown
 ## Project context and technical documentation
 
-At task start, on handoff or resume after context compaction, and when entering a new subsystem, read [the technical documentation index](docs/technical-documentation/README.md). Follow its links for the affected roles, architecture, data flow, access rules, contracts, and UI design system. Use current user instructions and working changes to recover the active task.
+At task start, on handoff or resume after context compaction, and when entering a new subsystem, read [the technical documentation index](technical-docs/README.md). Follow its links for the affected roles, architecture, data flow, access rules, contracts, and UI design system. Use current user instructions and working changes to recover the active task.
+
+For each session with an assigned task, read and update [the task log](technical-docs/task.md). Start an entry with the session ID when available, a date, a short goal, and **In progress**. Update the same entry when resuming the same session and task. For a new session continuing earlier work, add an entry linked to the previous one. At meaningful checkpoints and before wrapping up, record the outcome or progress, any blocker, and the next step. Set the status to **In progress**, **Blocked**, **Paused**, **Completed**, or **Cancelled** as appropriate. Keep prior entries and summarize without copying transcripts or sensitive data. If writes are restricted, report the status in your handoff or final response.
 
 Before editing and again before finishing, trace affected workflows from their active entry points and check behavior for the relevant role and environment. If implementations overlap or you suspect a regression, use available change history to explain the difference and verify which path is active. Update affected technical docs in the same iteration if behavior, architecture, permissions, workflows, contracts, operations, or design changes. Verify relevant source anchors and report any verification gaps. Read-only tasks use the docs for context and can report drift for follow-up.
 ```
 
 Use a link relative to the instruction file, with the actual path visible or stated when the file is passed as a prompt. Keep a single shared copy of the workflow where practical. Verify that the instruction and index are reachable from the way the agent is actually launched. If that integration cannot be inspected, record which file or prompt should be supplied. The portable fallback is to pass the block and repository path with the task.
+
+When reinforcing an existing setup, add the tracking paragraph to the existing instructions and link `task.md` from the documentation index. Initialize the log if needed using [Task tracking](task-tracking.md).
 
 ## Watch for changes during an iteration
 
@@ -44,7 +48,7 @@ In the existing PR description, handoff, or task summary, answer **What would th
 ## Restore context after compaction or handoff
 
 1. Read the shared project instructions, the index, and the smallest set of linked references that explain the current work.
-2. Reconstruct task state from the latest user direction, any available task checkpoint, and a fresh view of the working tree and diffs. Reconfirm important assumptions and verify what remains. Preserve concurrent changes.
-3. For long work where continuity is at risk, keep a small checkpoint in the task system or a permitted workspace location. Record the goal, confirmed decisions, relevant paths, completed work, test results, and next step. Keep temporary task state separate from durable technical docs and use a task-specific location if multiple agents are working.
+2. Reconstruct task state from the latest user direction, the relevant `task.md` entry, any available task checkpoint, and a fresh view of the working tree and diffs. Reconfirm important assumptions and verify what remains. Preserve concurrent changes.
+3. Keep the session's summary and status current using [Task tracking](task-tracking.md). For lengthy working notes, use the existing task system or a permitted task-specific location and link the checkpoint from the session entry.
 
 This supports restoring context from durable files when called or instructed to do so. Automatic invocation depends on the host's instruction loading, task hooks, and ability to access the repository after resuming.

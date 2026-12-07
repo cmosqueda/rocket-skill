@@ -1,6 +1,6 @@
 ---
 name: rocket-skill
-description: Initialize, recover, and maintain repository-local technical documentation as shared project context for any AI agent working across agile iterations. Use when starting a new project, mapping an existing codebase, recovering context after a handoff or compaction, or keeping architecture, feature flows, permissions, APIs, and design-system references aligned with project changes.
+description: Initialize and maintain repository-local technical documentation and track agent-session tasks. Use when starting or mapping a project, recovering prior work and its status, or keeping architecture, workflows, permissions, APIs, and design references aligned with project changes.
 ---
 
 # Rocket Skill
@@ -9,7 +9,7 @@ Use the repository's technical documentation as durable project memory. Keep an 
 
 ## Phase 1 — Set up project memory
 
-When asked to initialize a repository, read [Setup](references/setup.md) and the [Documentation blueprint](references/blueprint.md). Start with the setup choices in that guide. Technical documentation is the default. For an existing project, survey the full first-party codebase and trace how the product works. For a new project, inspect what exists and seed the documentation from confirmed decisions and the first planned workflows. Default to `docs/technical-documentation/`. Reuse an equivalent existing directory such as `docs/technical-docs/` or honor a requested path.
+When asked to initialize a repository, read [Setup](references/setup.md) and the [Documentation blueprint](references/blueprint.md). Start with the setup choices in that guide. Technical documentation is the default. For an existing project, survey the full first-party codebase and trace how the product works. For a new project, inspect what exists and seed the documentation from confirmed decisions and the first planned workflows. Default to `technical-docs/`. Reuse the project's existing technical documentation directory or honor a requested path.
 
 Once the entry point exists, follow Phase 2 to reinforce it. On a repeat setup, reconcile the existing documentation and instruction files in place.
 
@@ -17,7 +17,7 @@ Once the entry point exists, follow Phase 2 to reinforce it. On a repeat setup, 
 
 For setup or explicit reinforcement, use [Reinforcement and maintenance](references/reinforcement.md) to connect the documentation to the project's existing agent entry points. Keep the core workflow usable as plain instructions for agents that take an explicit task prompt.
 
-For every task under Rocket Skill:
+For every task under Rocket Skill, follow [Task tracking](references/task-tracking.md) from session start through completion. Keep `task.md` inside the project's technical documentation directory.
 
 1. **Start or resume.** Read the technical documentation `README.md`, then open only the pages linked for the task. Do this again on handoff, after a context reset or compaction when execution resumes, or when widening scope into a new subsystem. Recover active work from the latest task input, any applicable checkpoint, and the current working tree.
 2. **Check for drift.** Inspect relevant working changes and compare source anchors against the documentation. Trace the affected workflow from its active entry point and check effects on audiences, permissions, data, contracts, and design. Use the [workflow verification guidance](references/reinforcement.md#verify-the-active-workflow) when reviewing existing behavior or changing a workflow. Use accepted decisions for intent, and record discrepancies, partial rollout, or uncertainty explicitly.

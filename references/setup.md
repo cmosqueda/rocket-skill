@@ -10,6 +10,8 @@ On initial setup, honor any options already named in the request. If none were n
 
 Initial setup is a one-time selection. Leave routine task instructions and hooks free of companion activation and refresh rules. If a selected companion is unavailable, finish the documentation setup and give the user the companion name and installation or invocation prompt. Report what was configured and what could be verified for each selected option.
 
+Resolve the technical documentation directory first. Use the requested path, an existing equivalent directory, or `technical-docs/` for a new setup. Start the [task log](task-tracking.md) there with the setup session's entry and link `task.md` from the documentation index. Preserve existing entries when repeating setup.
+
 ## Starting a new project
 
 If the repository is empty or contains only a scaffold, inspect the brief, existing decisions, and first-party files. Create `README.md` as the context entry point and a short `product-overview.md` if the brief has enough substance for a separate page. Record the goal, intended audience, first deliverable, confirmed constraints, accepted decisions, and open questions that affect the next iteration. Link existing product or design materials where available. Mark proposed workflows and architecture as planned, and note which scaffold behavior has been verified. Ask for missing input when it blocks the requested work.
@@ -30,7 +32,7 @@ With the first working end-to-end feature, document its actual entry point, the 
 
 ### 2. Write the technical reference
 
-- Use the [blueprint](blueprint.md), matching the repository's vocabulary and Markdown conventions. Put the entry point and living references in `docs/technical-documentation/` by default, or reuse the project's existing equivalent structure. Preserve established docs and cross-link to their canonical pages.
+- Use the [blueprint](blueprint.md), matching the repository's vocabulary and Markdown conventions. Put the entry point and living references in the resolved technical documentation directory. Preserve established docs and cross-link to their canonical pages.
 - Map actual audiences, code entry points, contracts, and ownership boundaries. Separate cross-cutting details from role-specific examples. Anchor meaningful claims to repository-relative paths and symbols so readers can confirm them after line numbers move.
 - Give each substantive page, or each independently maintained section, a verification date and a commit or comparable revision when available. Record the evidence used and the limits of the review. If design or UI code is absent, record what the project has and identify where future UI guidance should live.
 - Use tables for lookups and diagrams for flows with multiple participants, states, or boundaries. Add an interactive companion when requested or when the project already maintains one. Follow the blueprint for the distinction between captured behavior and simulated examples.

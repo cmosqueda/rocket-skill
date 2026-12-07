@@ -32,7 +32,7 @@ Clone the repository or download and extract the ZIP from GitHub's **Code** menu
 
 ## What it creates
 
-The default location is `docs/technical-documentation/` in the target project. Rocket Skill reuses an equivalent directory, such as `docs/technical-docs/`, when one already exists. The index links to the product and architecture overview, role or audience workflows, security and access rules, system and data flows, and the UI/UX design system where applicable. The new-project workflow starts with an index and confirmed decisions, then grows the reference as features ship.
+The default location for a new setup is `technical-docs/` in the target project. Rocket Skill reuses an equivalent directory, such as `docs/technical-documentation/`, when one already exists. The index links to the task log, the product and architecture overview, role or audience workflows, security and access rules, system and data flows, and the UI/UX design system where applicable. The new-project workflow starts with an index and confirmed decisions, then grows the reference as features ship.
 
 The index gives newcomers a **Start here** path from a representative workflow to its implementation and tests. A cold-start exercise checks whether someone with no project background can find the governing rule, locate the code, and identify what a change might affect.
 
@@ -40,12 +40,14 @@ The index gives newcomers a **Start here** path from a representative workflow t
 
 The setup connects the documentation index to the project's agent instructions. Agents use it at task start, after a handoff or context compaction, and when a task moves into another subsystem. Before finishing a change, the agent checks for documentation drift, updates the affected pages alongside the code, and records the documentation impact in the existing PR, handoff, or task summary. The docs link to existing specs and tests so teams can keep using their established development workflows.
 
+Open `technical-docs/task.md` to see what each agent session was working on, where it stopped, and what comes next. Agents add an entry when they receive a task, update it as work progresses, and save the latest status before wrapping up. For an existing installation, ask the agent to use the updated Rocket Skill to reinforce the project instructions and add the log beside the existing documentation index. [Task tracking](references/task-tracking.md)
+
 If your agent needs an explicit prompt each time, start with this one and append your task.
 
 ```text
-Use Rocket Skill for this task. Read the project's technical documentation
-index and the linked pages for this work. Check them against the current
-source and update affected docs as part of the task.
+Use Rocket Skill for this task. Record the session in the project's task log
+and keep its status current. Read the technical documentation index and
+relevant pages, then update affected docs alongside the work.
 ```
 
 Rocket Skill makes project context recoverable from files. Automatic reloading depends on the agent host's instruction loading and access to the repository. The workflow uses Markdown and has no runtime dependencies.
@@ -97,6 +99,7 @@ Use it to find the callers of InvoiceController and verify them in source.
 - [Setup](references/setup.md) covers new projects and existing codebases.
 - [Documentation blueprint](references/blueprint.md) defines the references each project can grow into.
 - [Reinforcement and maintenance](references/reinforcement.md) covers agent instruction hooks, ongoing updates, and context recovery.
+- [Rocket Skill task log](technical-docs/task.md) records work on this repository.
 
 ## License
 
